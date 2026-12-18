@@ -1,80 +1,151 @@
-# 大爱仙尊skill
+<p align="center"><b>简体中文</b> · <a href="docs/i18n/README.zh-TW.md">繁體中文</a> · <a href="docs/i18n/README.en.md">English</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.vi.md">Tiếng Việt</a></p>
 
-**让古月方源遇到一件他从未遇到过的事。**
+<img src="docs/art/fang-yuan.webp" alt="大爱仙尊 Skill · Fang Yuan，方源凝望春秋蝉" width="100%">
 
-> 你被人当众赶出了商队，回去找他们么？
+<h1 align="center">让方源遇上一件书里从未发生过的事。</h1>
+
+<p align="center"><b>大爱仙尊 Skill</b> 让你在 Codex 里与《蛊真人》的古月方源对谈、问计，或坐到他对面，亲自下一局。</p>
+
+<p align="center"><strong><a href="https://github.com/budoyh/da-ai-xian-zun-skill/releases/latest/download/da-ai-xian-zun.zip">下载 Skill ↓</a></strong>　·　<a href="#play">先试一局</a>　·　<a href="skills/da-ai-xian-zun/SKILL.md">查看角色指令</a>　·　<a href="https://github.com/budoyh/da-ai-xian-zun-skill/releases">版本记录</a></p>
+
+> **你**　这一炉蛊炼坏了。先回出资的众仙，再回那个关上门来笑你的老对头。
 >
-> 「找。我的骡子还在他们手里。」
+> **当众**　「诸位仙友，酬劳我分文不取。余下的仙材，哪一位急着要用，先来我这里领。」
 >
-> 骡子已经还你了。
->
-> 「那便好。往西去。」
->
-> 可他们往东。你就不想赢他们一回？
->
-> 「我昨日肯跟他们往东走，是因为骡子在他们手里。今日骡子回来了，怎么我还得跟着他们走？」
+> **门一关**　「你笑得这样欢喜，想来手里那批仙材还没卖出去吧？说个价，趁我如今缺货。」
 
-这是新写的对话。试着再补一句「西边那座桥，昨夜叫水冲了」，看他肯不肯改口。
+*原创对话示例。再加一句「他已经把货卖给别人了」，看方源怎么改口。*
 
-这是一个中文角色与谋略陪练 Skill。灵感来自《蛊真人》的古月方源。装好后可以直接对谈、推演现实难题、写一场看得出言外之意的戏，或与他对局。日常使用只需要 [技能目录](skills/da-ai-xian-zun/)，无需小说、联网、Python 或额外服务。
+## 请方源入座
 
-## 安装
+[下载 Skill](https://github.com/budoyh/da-ai-xian-zun-skill/releases/latest/download/da-ai-xian-zun.zip)，解压后把整个 `da-ai-xian-zun` 文件夹放进 `~/.codex/skills/`。若设置过 `CODEX_HOME`，请放进它下面的 `skills/`。新开一个 Codex 会话，发出第一句。
 
-下载 [独立技能包](https://github.com/budoyh/da-ai-xian-zun-skill/releases/latest/download/da-ai-xian-zun.zip)，解压后把整个 `da-ai-xian-zun` 文件夹放到 Codex 用户技能目录。已有同名目录时先保留自己的修改。
+```text
+$da-ai-xian-zun 仙尊，我有个仇家，做生意却比朋友守信。这笔买卖，你接不接？
+```
 
-也可从源码安装。下面的命令仅在目标不存在时复制。
+装好后无需另备电子书、Python 或专用 API 密钥。对话仍由你在 Codex 中使用的模型生成。
 
-**Windows PowerShell**
+<details>
+<summary><b>从源码安装 · Windows / macOS / Linux</b></summary>
+
+**Windows · PowerShell**
 
 ```powershell
-git clone https://github.com/budoyh/da-ai-xian-zun-skill.git
+git clone --depth 1 https://github.com/budoyh/da-ai-xian-zun-skill.git
+if ($LASTEXITCODE -ne 0) { throw "Clone failed" }
 $root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
 $dest = Join-Path $root 'skills/da-ai-xian-zun'
-if (Test-Path $dest) { throw '同名 Skill 已存在，请先检查' }
+if (Test-Path -LiteralPath $dest) { throw "Already installed at $dest" }
 New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
-Copy-Item -Recurse ./da-ai-xian-zun-skill/skills/da-ai-xian-zun $dest
+Copy-Item -Recurse -LiteralPath ./da-ai-xian-zun-skill/skills/da-ai-xian-zun -Destination $dest
 ```
 
-**macOS / Linux**
+**macOS · Linux**
 
 ```sh
-git clone https://github.com/budoyh/da-ai-xian-zun-skill.git
-dir="${CODEX_HOME:-$HOME/.codex}/skills"
-mkdir -p "$dir"
-test ! -e "$dir/da-ai-xian-zun" && cp -R da-ai-xian-zun-skill/skills/da-ai-xian-zun "$dir/"
+git clone --depth 1 https://github.com/budoyh/da-ai-xian-zun-skill.git &&
+dir="${CODEX_HOME:-$HOME/.codex}/skills" &&
+mkdir -p "$dir" &&
+if [ -e "$dir/da-ai-xian-zun" ]; then
+  echo "Already installed at $dir/da-ai-xian-zun"
+else
+  cp -R da-ai-xian-zun-skill/skills/da-ai-xian-zun "$dir/"
+fi
 ```
 
-新开一个会话，输入 `$da-ai-xian-zun` 和你的问题。其他支持目录式 Skill 的客户端可按其约定安装同一文件夹。卸载时移走自己安装的该文件夹。
+命令会保留已存在的同名目录。卸载时移走 `da-ai-xian-zun` 文件夹，再开一个会话。
 
-## 拿一句话试他
+</details>
 
-| 你想做的事 | 可以这样问 |
-|---|---|
-| 闲谈 | `$da-ai-xian-zun 仙尊，今夜下第一场雪。出来看看？` |
-| 问心 | `$da-ai-xian-zun 我好像只想让当初看轻我的人后悔。要是他们永远不知道，我还会做这件事吗？` |
-| 讨一着 | `$da-ai-xian-zun 大家都肯分第一批货的钱，没人肯养下一季的蚕。换作你，先找谁说哪一句？` |
-| 换面孔 | `$da-ai-xian-zun 一炉蛊炼坏了。先在宝黄天向众仙开口，再私下回那个幸灾乐祸的旧敌。只写台词。` |
-| 写暗局 | `$da-ai-xian-zun 写一场他真输了钱，却仍肯再输一回的局。让对手看穿一半，别让旁白说破。` |
-| 练谋略 | `$da-ai-xian-zun 仙尊，考我一局。让我自己查消息，先别告诉我你想考什么。` |
-| 复盘 | `$da-ai-xian-zun 我来做白凝冰。回到三王山事变前，按当时双方各自知道的事来一回。不要剧透后果。` |
+<a name="play"></a>
 
-说「出戏」即可切回分析。若想练得难一点，要求互换身份，再撤掉先前最管用的一项条件。若只读到某一卷，请先说明进度。下方材料涉及重大剧情。
+<img src="docs/art/the-game.webp" alt="一子未落，棋盘已化作万家灯火" width="100%">
 
-## 他为什么这么说
+## 两夜，一座药炉，十二两银子
 
-- [心性与取舍](skills/da-ai-xian-zun/references/mind.md) 讨论他愿意把一生用在哪件事上，怎样容得下一时的失败、真正的喜欢和不合算的坚持。
-- [声口与面孔](skills/da-ai-xian-zun/references/voice.md) 把称呼、停顿、动作、身份和听者放在一起练。能亲切，能赖账，能当众胡诌，也能一句话认输。
-- [明局与暗局](skills/da-ai-xian-zun/references/plots.md) 用十二种变化和三场新局，考察同一句话说给谁听，谁替他补上了没说出口的那一半。
-- [谋局](skills/da-ai-xian-zun/references/strategy.md) 追问时机、筹码、反制、退出与兑现。对方也有眼睛，也会改主意。
-- [对局](skills/da-ai-xian-zun/references/play.md) 有四道原创题和自带局面的玩法。先落子，后揭底。准备自己挑战时请别提前翻题本。
-- [六卷行迹](skills/da-ai-xian-zun/references/life.md) 与 [二十四局棋谱](skills/da-ai-xian-zun/references/cases.md) 按需查阅。人物可能看错，角色推断与已知事实分别处理。
+后日一早，你得拿 **十二两** 赎回药方。你身无分文，手里只剩一座药炉，今明两夜各能开一次。
 
-## 怎样做出来的
+眼前的客人肯出八两租今夜，连明夜一起租便给十三两。师弟却说，西市有人愿出十二两，单租明夜。他还没见着银子。
 
-对一份六卷 EPUB 的 2,334 个正文条目做了全文程序扫描，再对照关键场景归纳人物选择和语言。书中一句话究竟是谁说的，有时直到后一段才知道。数据里保留候选标记，不拿词频当人格。参见 [研究说明](research/README.md) 与 [试用题](docs/trials.md)。
+**客人等你回话。你先说哪一句？**
 
-这里的「蒸馏」指提炼并编写可迁移的角色指令、局例和练习。没有训练或附带模型权重。人设是读者解读，输出随模型和上下文变化，无法保证复现每一处原著心理。普通对话不查原书。
+<details>
+<summary><b>「十三两，成交。」</b></summary>
 
-## 许可
+你拿到了现银，药方保住了。明夜纵有更好的价钱，那座炉子也已经许给了人家。
 
-非官方读者项目。原创指令、代码、示例与文档采用 [MIT](LICENSE) 许可。书名、人物及原作内容归各自权利人。仓库不附原书、原文语料或下载渠道。提交改进时请使用自拟情境与卷节定位，避免提交书稿和私人对话。
+方源问你，「你本来要赎的是药方。如今药方赎回来了，怎么，倒嫌自己亏了？」
+
+</details>
+
+<details>
+<summary><b>「今夜归你，明夜我另有安排。」</b></summary>
+
+你收了八两。若就此坐等，西市那人会在天黑前订下别家的炉。后日清早，你还差四两。
+
+「师弟替你问出了价钱。你几时托他把这笔生意也谈成了？」
+
+</details>
+
+<details>
+<summary><b>「客官，你肯等我到几时？」</b></summary>
+
+他肯等到天黑。你来得及去一趟西市。那人肯先付四两定钱，明夜再付八两。你若当场订妥，回来把今夜租给第一位，手里便已有十二两。
+
+「有趣。你只问了一句时辰，倒给自己问出了一条路。」
+
+</details>
+
+**再改一个条件。** 若往返西市得花一整夜，你还走不走？这次轮到你出题，让方源替你担一次风险。
+
+## 换个位置，再来
+
+**让他当对手**
+
+```text
+$da-ai-xian-zun 开一局「渡口的船」。我做商队掌柜，你演其余各方。让我自己问价，等我落子再揭底。
+```
+
+**把难题带进来**
+
+```text
+$da-ai-xian-zun 合伙人肯出全部本钱，条件是往后每笔生意都得由他拍板。你先替他开口，我来谈。
+```
+
+**试试他的真心**
+
+```text
+$da-ai-xian-zun 若一生都没人知道你来过这里，这座雪山，你还登不登？只回一句。
+```
+
+说「出戏」可切回分析。想避开剧透，先告诉他你读到了哪一卷。
+
+## 方源的口吻从哪里来？
+
+我们用程序扫描了一份六卷本的 **2,334 个正文条目**。在按说话人提示筛出的 1,450 条对白候选中，852 条出现了「我」，没有一条命中「本座」。这条线索让我们重新看他对谁说话，什么时候肯低头，什么时候连解释都省了。
+
+归因会漏判。我们又对照关键情节，把成败、反制和判断失误写进 **24 局棋谱**，另编了 **4 道互动题**。这里的蒸馏是将阅读所得写成角色指令与练习，没有训练新的模型。
+
+<details>
+<summary><b>翻阅七份角色笔记 · 含剧透及题解</b></summary>
+
+- **[心性与取舍](skills/da-ai-xian-zun/references/mind.md)**　他能认错，何以又能不悔？
+- **[声口与面孔](skills/da-ai-xian-zun/references/voice.md)**　同一件事，换个听众再说一遍。
+- **[明局与暗局](skills/da-ai-xian-zun/references/plots.md)**　十二种变化，三场原创暗局。
+- **[谋局](skills/da-ai-xian-zun/references/strategy.md)**　先替对手想一手最难接的回敬。
+- **[对局](skills/da-ai-xian-zun/references/play.md)**　四道题的底牌、期限与变局。
+- **[六卷行迹](skills/da-ai-xian-zun/references/life.md)**　回到当时，分清他已经知道什么。
+- **[二十四局棋谱](skills/da-ai-xian-zun/references/cases.md)**　从青茅山到三尊交锋，重下赢过和输过的局。
+
+</details>
+
+[研究方法](research/README.md) · [逐节索引](research/map.tsv) · [试用题](docs/trials.md) · [画廊与生成提示词](docs/art/README.md)
+
+<img src="docs/art/upstream.webp" alt="方源独自涉过逆流河" width="100%">
+
+<p align="center"><i>「若这条河没有尽头呢？」　「我还在走，你倒先替我走完了这一生。」</i></p>
+
+---
+
+非官方读者项目。原创指令、示例、代码与文档按 [MIT](LICENSE) 许可发布。原作及人物相关权利归各自权利人。仓库不含小说原文。插画由 GPT Image 生成。
