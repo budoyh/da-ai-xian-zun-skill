@@ -1,0 +1,8 @@
+*.epub
+*.mobi
+*.azw3
+*.zip
+__pycache__/
+*.pyc
+.env
+.DS_Store
